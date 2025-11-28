@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+.menu-container {
+    width: 220px;
+    height: 100vh; /* Garante que o contêiner tem a altura total da viewport */
+    background-color: #ffffff;
+    border-right: 1px solid #ddd;
+}
+
+.menu-lateral {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ocupa 100% do .menu-container */
+}
+
+.menu-itens {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Permite que a lista cresça e empurre o último item */
+}
+
+.menu-item {
+    padding: 15px 10px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer; 
+}
+
+/* NOVO: Fixa o item de configurações no final */
+.menu-item-bottom {
+    margin-top: auto; /* Empurra o item para o final da coluna */
+    border-bottom: none; /* Remove a borda inferior, se houver */
+    border-top: 1px solid #ddd; /* Opcional: Adiciona uma borda superior para separação */
+}
+
+
+.link-menu-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    text-decoration: none;
+    color: #000000;
+    cursor: pointer;
+}
+
+/* Remova este bloco, ele não é mais necessário e estava incorreto:
+.link-menu-item .configuracoes {
+    position: fixed;
+    bottom: 0;
+}
+*/
+
+.logo-item {
+    height: 24px; /* Tamanho mais limpo para ícones */
+    width: 24px;
+    margin-left: 10px;
+}   
+
+.descricao-item {
+    font-size: 18px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.menu-item-ativo,
+.menu-item:not(.titulo-menu-item):hover {
+    background-color: #00a2ff;
+}
+
+.menu-item-ativo .link-menu-item,
+.menu-item:not(.titulo-menu-item):hover .link-menu-item {
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------- */
+/* Suas configurações de Header (mantidas e refinadas) */
+.header {
+    width: calc(100% - 220px); 
+    height: 55px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+
+    position: fixed;
+    top: 0;
+    left: 220px;
+    
+    display: flex;
+    /* Distribui o espaço entre os elementos: esquerdo, centro e direito */
+    justify-content: space-between; 
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+/* --- Estilos dos Componentes Internos do Header --- */
+
+.header-left {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+.chevron-icon {
+    width: 16px; /* Ajuste o tamanho conforme sua imagem */
+    height: 16px;
+    margin-right: 8px; /* Espaçamento entre o chevron e o texto */
+}
+
+/* Opcional: Centraliza a data/hora */
+.header-center {
+    /* A chave para fixar no centro absoluto */
+    position: absolute; 
+    left: 50%;
+    transform: translateX(-50%); /* Move para trás metade da sua própria largura para centralizar perfeitamente */
+    
+    /* Remova: flex-grow: 1; se tiver sido adicionado antes */
+    text-align: center;
+    color: #555;
+}
+
+#dataHora {
+    /* font-size: 0.9em; */
+}
+
+/* Estilo para a caixa de pesquisa */
+.header-right input[type="text"] {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    width: 200px; /* Adicione uma largura fixa para a caixa de pesquisa */
+}
